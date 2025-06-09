@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Button, Group, PasswordInput, Stack, TextInput } from '@mantine/core';
 import { Controller, useForm } from 'react-hook-form';
 
+import { useLogin } from '~/hooks/(auth)/login';
 import { Login, loginSchema } from '~/schemas/(auth)/login';
 
 export function LoginForm() {
@@ -15,8 +16,10 @@ export function LoginForm() {
     },
   });
 
+  const { login, isPending } = useLogin();
+
   const onSubmit = (values: Login) => {
-    alert(JSON.stringify(values, null, 2));
+    login(values);
   };
 
   return (
@@ -54,7 +57,9 @@ export function LoginForm() {
       />
 
       <Group mt="xs">
-        <Button type="submit">Login Now</Button>
+        <Button loading={isPending} type="submit">
+          Login Now
+        </Button>
       </Group>
     </Stack>
   );

@@ -1,3 +1,5 @@
+import { CredentialsSignin } from 'next-auth';
+
 import { ErrorResponseType } from '~/types/core/response';
 
 export class ApiError extends Error {
@@ -24,5 +26,15 @@ export class ApiError extends Error {
     this.timestamp = response.timestamp;
 
     this.type = response.type;
+  }
+}
+
+export class AuthError extends CredentialsSignin {
+  code: string;
+
+  constructor(message: string) {
+    super();
+
+    this.code = message;
   }
 }
