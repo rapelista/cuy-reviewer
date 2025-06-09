@@ -1,5 +1,6 @@
-import { Center, Code } from '@mantine/core';
+import { Center, Code, Group, Stack } from '@mantine/core';
 
+import { LogoutButton } from '~/components/(auth)/logout/button';
 import { auth } from '~/libs/auth';
 
 export default async function Page() {
@@ -7,9 +8,15 @@ export default async function Page() {
 
   return (
     <Center h="100svh">
-      <Code block miw={500}>
-        {JSON.stringify(session, null, 2)}
-      </Code>
+      <Stack align="center">
+        <Code block miw={500}>
+          {JSON.stringify(session, null, 2)}
+        </Code>
+
+        <Group>
+          <LogoutButton />
+        </Group>
+      </Stack>
     </Center>
   );
 }
