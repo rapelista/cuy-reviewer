@@ -5,7 +5,7 @@ export function getTokens() {
     accessToken: faker.internet.jwt({
       payload: {
         iat: Math.floor(Date.now() / 1000),
-        exp: Math.floor(Date.now() / 1000) + 60 * 15, // 15 minutes
+        exp: Math.floor(Date.now() / 1000) + 60 * 15,
         nbf: faker.date.anytime(),
         iss: faker.company.name(),
         sub: faker.string.uuid(),

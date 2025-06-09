@@ -7,6 +7,7 @@ import { ZodError } from 'zod';
 
 import { loginSchema } from '~/schemas/(auth)/login';
 import { login } from '~/services/(auth)/login';
+import { getProfile } from '~/services/(auth)/profile';
 import { refresh } from '~/services/(auth)/refresh';
 import { delay } from '~/utils/core/misc';
 import { ApiError, AuthError } from '~/utils/shared/errors';
@@ -26,9 +27,11 @@ const loginProvider = CredentialsProvider({
 
       const payload = loginSchema.parse(credentials);
       const tokens = await login(payload);
+      const profile = await getProfile(tokens.data.accessToken);
 
       return {
         tokens: tokens.data,
+        profile: profile.data,
       };
     } catch (error) {
       if (error instanceof AuthError) {
@@ -61,6 +64,7 @@ export const authConfig = {
         return {
           ...token,
           tokens: user.tokens,
+          profile: user.profile,
         };
       }
 
@@ -81,6 +85,7 @@ export const authConfig = {
 
     session: async ({ session, token }) => {
       session.tokens = token.tokens;
+      session.profile = token.profile;
 
       return session;
     },
@@ -111,6 +116,8 @@ export const authConfig = {
 } satisfies NextAuthConfig;
 
 async function refreshToken(token: JWT): Promise<JWT> {
+  console.log('[Auth] Refreshing token...', token.tokens.refreshToken);
+
   const tokens = await refresh(token.tokens.refreshToken);
 
   return {
