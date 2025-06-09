@@ -21,6 +21,7 @@
     "@tanstack/react-query": "^5.80.2",
     "@tanstack/react-table": "^8.21.3",
     "dayjs": "^1.11.13",
+    "jwt-decode": "^4.0.0",
     "next": "15.3.3",
     "next-auth": "5.0.0-beta.28",
     "react": "19.1.0",
@@ -77,6 +78,7 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "core-js-pure",
+      "es5-ext",
       "esbuild",
       "msw",
       "sharp"

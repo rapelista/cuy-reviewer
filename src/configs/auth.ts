@@ -1,9 +1,13 @@
-import { type NextAuthConfig } from 'next-auth';
+import type { NextAuthConfig } from 'next-auth';
+import type { JWT } from 'next-auth/jwt';
+
+import { jwtDecode, type JwtPayload as Jwt } from 'jwt-decode';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { ZodError } from 'zod';
 
 import { loginSchema } from '~/schemas/(auth)/login';
 import { login } from '~/services/(auth)/login';
+import { refresh } from '~/services/(auth)/refresh';
 import { delay } from '~/utils/core/misc';
 import { ApiError, AuthError } from '~/utils/shared/errors';
 
@@ -24,9 +28,6 @@ const loginProvider = CredentialsProvider({
       const tokens = await login(payload);
 
       return {
-        id: '1',
-        name: 'John Doe',
-        email: payload.email,
         tokens: tokens.data,
       };
     } catch (error) {
@@ -54,6 +55,37 @@ const loginProvider = CredentialsProvider({
 export const authConfig = {
   providers: [loginProvider],
 
+  callbacks: {
+    jwt: async ({ token, account, user }) => {
+      if (account && user) {
+        return {
+          ...token,
+          tokens: user.tokens,
+        };
+      }
+
+      const now = Math.floor(Date.now() / 1000);
+      const accessToken = jwtDecode<Required<Jwt>>(token.tokens.accessToken);
+      const expiresAt = accessToken.exp;
+
+      if (now < expiresAt) {
+        return token;
+      }
+
+      try {
+        return await refreshToken(token);
+      } catch {
+        return null;
+      }
+    },
+
+    session: async ({ session, token }) => {
+      session.tokens = token.tokens;
+
+      return session;
+    },
+  },
+
   cookies: {
     sessionToken: {
       name: '__auth.boilerplate-frontend',
@@ -77,3 +109,15 @@ export const authConfig = {
     },
   },
 } satisfies NextAuthConfig;
+
+async function refreshToken(token: JWT): Promise<JWT> {
+  const tokens = await refresh(token.tokens.refreshToken);
+
+  return {
+    ...token,
+    tokens: {
+      ...token.tokens,
+      ...tokens.data,
+    },
+  };
+}

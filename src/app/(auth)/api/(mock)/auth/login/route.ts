@@ -1,7 +1,8 @@
-import { faker } from '@faker-js/faker';
 import { NextResponse } from 'next/server';
 
 import { loginSchema } from '~/schemas/(auth)/login';
+
+import { getTokens } from '../../functions';
 
 export async function POST(request: Request) {
   const body = await request.json();
@@ -45,9 +46,6 @@ export async function POST(request: Request) {
   }
 
   return NextResponse.json({
-    data: {
-      accessToken: faker.internet.jwt(),
-      refreshToken: faker.internet.jwt(),
-    },
+    data: getTokens(),
   });
 }

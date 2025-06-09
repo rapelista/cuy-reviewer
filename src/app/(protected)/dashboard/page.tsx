@@ -9,7 +9,7 @@ export default async function Page() {
   return (
     <Center h="100svh">
       <Stack align="center">
-        <Code block miw={500}>
+        <Code block maw={500} miw={500}>
           {JSON.stringify(session, null, 2)}
         </Code>
 

@@ -11,8 +11,8 @@ export function LoginForm() {
   const form = useForm<Login>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: '',
-      password: '',
+      email: 'admin@gamatecha.com',
+      password: 'admin@123',
     },
   });
 
