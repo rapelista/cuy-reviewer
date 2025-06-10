@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { Center, SimpleGrid, Skeleton } from '@mantine/core';
+import { Suspense } from 'react';
 
 import { LoginForm } from '~/components/(auth)/login/form';
 
@@ -21,7 +22,9 @@ export default function Page() {
         />
 
         <Center p="md">
-          <LoginForm />
+          <Suspense>
+            <LoginForm />
+          </Suspense>
         </Center>
       </SimpleGrid>
     </Center>
