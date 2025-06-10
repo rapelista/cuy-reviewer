@@ -30,5 +30,5 @@ export default auth(({ auth, nextUrl }) => {
 });
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/login'],
+  matcher: ['/dashboard', '/users', '/login'],
 };
