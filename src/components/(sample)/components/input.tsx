@@ -11,12 +11,14 @@ import {
 } from '@mantine/core';
 import { DatePickerInput } from '@mantine/dates';
 
+import { PhoneNumberInput } from '~/components/core/phone-number';
+
 export function SampleInputComponent() {
   return (
     <SimpleGrid cols={2}>
       <TextInput label="Email" placeholder="Email" />
 
-      <TextInput label="Phone" placeholder="Phone" type="tel" />
+      <PhoneNumberInput label="Phone Number" placeholder="xxx" />
 
       <DatePickerInput
         allowSingleDateInRange
