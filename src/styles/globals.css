@@ -1,5 +1,1 @@
-:root {
-  --custom-button-height: 2.5rem;
-  --custom-input-height: 2.5rem;
-  --custom-input-padding-y: 7.8px;
-}
+@import 'tailwindcss';

@@ -1,32 +1,27 @@
-import { dirname } from 'path';
-import { fileURLToPath } from 'url';
+import typescriptParser from '@typescript-eslint/parser';
+import nextVitals from 'eslint-config-next/core-web-vitals';
+import nextTs from 'eslint-config-next/typescript';
+import { defineConfig, globalIgnores } from 'eslint/config';
 
-import { FlatCompat } from '@eslint/eslintrc';
-import pluginQuery from '@tanstack/eslint-plugin-query';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-});
-
-const eslintConfig = [
-  ...compat.extends(
-    'next/core-web-vitals',
-    'next/typescript',
-    'prettier',
-    'plugin:storybook/recommended',
-  ),
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  // Override default ignores of eslint-config-next.
+  globalIgnores([
+    // Default ignores of eslint-config-next:
+    '.next/**',
+    'out/**',
+    'build/**',
+    'next-env.d.ts',
+  ]),
   {
-    plugins: {
-      '@tanstack/query': pluginQuery,
+    languageOptions: {
+      parser: typescriptParser,
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
     },
-    rules: {
-      '@tanstack/query/exhaustive-deps': 'error',
-    },
-  },
-  {
     rules: {
       '@typescript-eslint/no-empty-object-type': 'off',
 
@@ -37,6 +32,16 @@ const eslintConfig = [
           varsIgnorePattern: '^_',
         },
       ],
+
+      '@typescript-eslint/consistent-type-imports': [
+        'error',
+        {
+          prefer: 'type-imports',
+          fixStyle: 'separate-type-imports',
+        },
+      ],
+
+      '@typescript-eslint/consistent-type-exports': 'error',
     },
   },
   {
@@ -115,6 +120,6 @@ const eslintConfig = [
       'react/self-closing-comp': 'warn',
     },
   },
-];
+]);
 
 export default eslintConfig;
