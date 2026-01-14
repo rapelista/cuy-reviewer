@@ -1,4 +1,4 @@
-export type AppQueryInstance = 'api';
+export type AppQueryInstance = 'api' | 'gitea';
 
 export type AppQueryKey = [AppQueryInstance, string, object?];
 

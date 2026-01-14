@@ -1,7 +1,7 @@
 import type { QueryFunction } from '@tanstack/react-query';
 import type { AppQueryKey } from './type';
 
-import { api } from '../axios';
+import { api, gitea } from '../axios';
 
 export const defaultQueryFn: QueryFunction = async (props) => {
   const { queryKey, signal } = props;
@@ -17,6 +17,12 @@ export const defaultQueryFn: QueryFunction = async (props) => {
     switch (instance) {
       case 'api': {
         const response = await api.get(context, { params, signal });
+
+        return response.data;
+      }
+
+      case 'gitea': {
+        const response = await gitea.get(context, { params, signal });
 
         return response.data;
       }

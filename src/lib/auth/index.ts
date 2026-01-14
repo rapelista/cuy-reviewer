@@ -3,7 +3,9 @@ import { cache } from 'react';
 
 import { authConfig } from '~/configs/auth';
 
-export const getAuthCookie = cache(async <T>(): Promise<T | undefined> => {
+export const getAuthCookie = cache(async <
+  T = object,
+>(): Promise<T | undefined> => {
   const allCookies = await cookies();
   const cookie = allCookies.get(authConfig.cookie.name);
 

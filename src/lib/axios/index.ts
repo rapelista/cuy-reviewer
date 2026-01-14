@@ -1,40 +1,18 @@
-import type { AxiosError } from 'axios';
-
 import axios from 'axios';
 
-import { authStore } from '~/lib/auth/store';
-import { ApiError } from '~/lib/errors/api-error';
-import type { Response } from '~/types/response';
-import type { Token } from '~/types/token';
+import { authStore } from '../auth/store';
 
 export const instance = axios.create();
 
 export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api/v1',
+  baseURL: process.env.NEXT_PUBLIC_API_URL || '/api/v1',
 });
 
-let isRefreshing = false;
-let failedQueue: Array<{
-  resolve: (value?: unknown) => void;
-  reject: (reason?: unknown) => void;
-}> = [];
+export const gitea = axios.create({
+  baseURL: '/api/gitea',
+});
 
-const processQueue = (
-  error: AxiosError | null,
-  token: string | null = null,
-) => {
-  failedQueue.forEach((prom) => {
-    if (error) {
-      prom.reject(error);
-    } else {
-      prom.resolve(token);
-    }
-  });
-
-  failedQueue = [];
-};
-
-api.interceptors.request.use((config) => {
+gitea.interceptors.request.use((config) => {
   const authToken = authStore.getState().accessToken;
   const headers = config.headers ?? {};
 
@@ -48,70 +26,108 @@ api.interceptors.request.use((config) => {
   };
 });
 
-api.interceptors.response.use(
-  (response) => response,
-  (error) => {
-    const originalRequest = error.config;
+// import { authStore } from '~/lib/auth/store';
+// import { ApiError } from '~/lib/errors/api-error';
+// import type { Response } from '~/types/response';
+// import type { Token } from '~/types/token';
+// import type { AxiosError } from 'axios';
 
-    if (error.response?.status === 401 && !originalRequest._retry) {
-      if (isRefreshing) {
-        return new Promise(function (resolve, reject) {
-          failedQueue.push({ resolve, reject });
-        })
-          .then((token) => {
-            originalRequest.headers['Authorization'] = 'Bearer ' + token;
+// let isRefreshing = false;
+// let failedQueue: Array<{
+//   resolve: (value?: unknown) => void;
+//   reject: (reason?: unknown) => void;
+// }> = [];
 
-            return axios(originalRequest);
-          })
-          .catch((err) => {
-            return Promise.reject(err);
-          });
-      }
+// const processQueue = (
+//   error: AxiosError | null,
+//   token: string | null = null,
+// ) => {
+//   failedQueue.forEach((prom) => {
+//     if (error) {
+//       prom.reject(error);
+//     } else {
+//       prom.resolve(token);
+//     }
+//   });
 
-      originalRequest._retry = true;
-      isRefreshing = true;
+//   failedQueue = [];
+// };
 
-      return new Promise(function (resolve, reject) {
-        axios
-          .post<Response<Token>>('/api/handlers/refresh-token', null, {
-            withCredentials: true,
-          })
-          .then(({ data }) => {
-            authStore.setState(data.data);
+// api.interceptors.request.use((config) => {
+//   const authToken = authStore.getState().accessToken;
+//   const headers = config.headers ?? {};
 
-            const { accessToken } = data.data;
-            const authorization = `Bearer ${accessToken}`;
+//   if (authToken) {
+//     headers['Authorization'] = `Bearer ${authToken}`;
+//   }
 
-            api.defaults.headers.common['Authorization'] = authorization;
-            originalRequest.headers['Authorization'] = authorization;
+//   return {
+//     ...config,
+//     headers,
+//   };
+// });
 
-            processQueue(null, accessToken);
-            resolve(axios(originalRequest));
-          })
-          .catch((err) => {
-            processQueue(err, null);
-            reject(err);
-            handleLogout();
-          })
-          .then(() => {
-            isRefreshing = false;
-          });
-      });
-    }
+// api.interceptors.response.use(
+//   (response) => response,
+//   (error) => {
+//     const originalRequest = error.config;
 
-    const apiError = ApiError.fromAxiosError(error);
+//     if (error.response?.status === 401 && !originalRequest._retry) {
+//       if (isRefreshing) {
+//         return new Promise(function (resolve, reject) {
+//           failedQueue.push({ resolve, reject });
+//         })
+//           .then((token) => {
+//             originalRequest.headers['Authorization'] = 'Bearer ' + token;
 
-    return Promise.reject(apiError);
-  },
-);
+//             return axios(originalRequest);
+//           })
+//           .catch((err) => {
+//             return Promise.reject(err);
+//           });
+//       }
+//       originalRequest._retry = true;
+//       isRefreshing = true;
 
-async function handleLogout() {
-  authStore.setState({
-    accessToken: null,
-    refreshToken: null,
-  });
+//       return new Promise(function (resolve, reject) {
+//         axios
+//           .post<Response<Token>>('/api/handlers/refresh-token', null, {
+//             withCredentials: true,
+//           })
+//           .then(({ data }) => {
+//             authStore.setState(data.data);
+//             const { accessToken } = data.data;
+//             const authorization = `Bearer ${accessToken}`;
 
-  await axios.post('/api/handlers/sign-out');
+//             api.defaults.headers.common['Authorization'] = authorization;
+//             originalRequest.headers['Authorization'] = authorization;
+//             processQueue(null, accessToken);
+//             resolve(axios(originalRequest));
+//           })
+//           .catch((err) => {
+//             processQueue(err, null);
+//             reject(err);
+//             handleLogout();
+//           })
+//           .then(() => {
+//             isRefreshing = false;
+//           });
+//       });
+//     }
 
-  window.location.href = '/examples/auth/sign-in?code=session_expired';
-}
+//     const apiError = ApiError.fromAxiosError(error);
+
+//     return Promise.reject(apiError);
+//   },
+// );
+
+// async function handleLogout() {
+//   authStore.setState({
+//     accessToken: null,
+//     refreshToken: null,
+//   });
+
+//   await axios.post('/api/handlers/sign-out');
+
+//   window.location.href = '/examples/auth/sign-in?code=session_expired';
+// }
