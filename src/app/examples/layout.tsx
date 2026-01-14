@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 
+import { Providers } from './-components/providers';
+
 export const metadata: Metadata = {
   title: {
     default: 'Example',
@@ -8,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: React.PropsWithChildren) {
-  return children;
+  return <Providers>{children}</Providers>;
 }
