@@ -89,8 +89,8 @@ export function PRReviews({ owner, repo, number }: PRReviewsProps) {
 
   if (isLoading) {
     return (
-      <Card className="mt-4">
-        <CardContent className="divide-y p-0">
+      <Card className="mt-4 py-0">
+        <CardContent className="divide-y px-0">
           {Array.from({ length: 2 }).map((_, i) => (
             <ReviewSkeleton key={i} />
           ))}
@@ -118,8 +118,8 @@ export function PRReviews({ owner, repo, number }: PRReviewsProps) {
   }
 
   return (
-    <Card className="mt-4">
-      <CardContent className="divide-y p-0">
+    <Card className="mt-4 py-0">
+      <CardContent className="divide-y px-0">
         {data.map((review) => (
           <div key={review.id} className="flex items-start gap-4 p-4">
             <Avatar className="size-10">

@@ -41,8 +41,8 @@ export function PRCommits({ owner, repo, number }: PRCommitsProps) {
 
   if (isLoading) {
     return (
-      <Card className="mt-4">
-        <CardContent className="divide-y p-0">
+      <Card className="mt-4 py-0">
+        <CardContent className="divide-y px-0">
           {Array.from({ length: 3 }).map((_, i) => (
             <CommitSkeleton key={i} />
           ))}
@@ -70,8 +70,8 @@ export function PRCommits({ owner, repo, number }: PRCommitsProps) {
   }
 
   return (
-    <Card className="mt-4">
-      <CardContent className="divide-y p-0">
+    <Card className="py-0 mt-4">
+      <CardContent className="divide-y px-0">
         {data.map((commit) => (
           <div key={commit.sha} className="flex items-start gap-4 p-4">
             <Avatar className="size-10">

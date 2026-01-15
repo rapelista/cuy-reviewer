@@ -22,10 +22,10 @@ interface PRBodyProps {
 export function PRBody({ pullRequest }: PRBodyProps) {
   return (
     <Card>
-      <CardHeader className="border-b pb-4">
+      <CardHeader className="border-b">
         <CardTitle>Description</CardTitle>
       </CardHeader>
-      <CardContent className="pt-4">
+      <CardContent>
         {pullRequest.body ? (
           <div className="prose prose-sm dark:prose-invert max-w-none">
             <Markdown

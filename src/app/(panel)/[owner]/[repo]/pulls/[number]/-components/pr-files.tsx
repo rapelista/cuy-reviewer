@@ -81,8 +81,8 @@ export function PRFiles({ owner, repo, number }: PRFilesProps) {
 
   if (isLoading) {
     return (
-      <Card className="mt-4">
-        <CardContent className="divide-y p-0">
+      <Card className="mt-4 py-0">
+        <CardContent className="divide-y px-0">
           {Array.from({ length: 5 }).map((_, i) => (
             <FileSkeleton key={i} />
           ))}
@@ -110,8 +110,8 @@ export function PRFiles({ owner, repo, number }: PRFilesProps) {
   }
 
   return (
-    <Card className="mt-4">
-      <CardContent className="divide-y p-0">
+    <Card className="mt-4 py-0">
+      <CardContent className="divide-y px-0">
         {data.map((file) => (
           <div
             key={file.filename}

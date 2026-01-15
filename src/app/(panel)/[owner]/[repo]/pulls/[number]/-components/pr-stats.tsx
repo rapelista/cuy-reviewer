@@ -55,13 +55,13 @@ export function PRStats({ pullRequest }: PRStatsProps) {
   return (
     <div className="w-full space-y-4 lg:w-80">
       <Card>
-        <CardHeader className="border-b pb-3">
+        <CardHeader className="border-b">
           <CardTitle className="flex items-center gap-2 text-sm">
             <GitMerge className="size-4" />
             Merge Status
           </CardTitle>
         </CardHeader>
-        <CardContent className="pt-3">
+        <CardContent>
           {pullRequest.merged ? (
             <div className="flex items-center gap-2 text-purple-600">
               <CheckCircle2 className="size-5" />
@@ -82,13 +82,13 @@ export function PRStats({ pullRequest }: PRStatsProps) {
       </Card>
 
       <Card>
-        <CardHeader className="border-b pb-3">
+        <CardHeader className="border-b">
           <CardTitle className="flex items-center gap-2 text-sm">
             <FileCode className="size-4" />
             Changes
           </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-2 pt-3">
+        <CardContent className="space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground text-sm">Files changed</span>
             <span className="font-mono text-sm">
@@ -117,13 +117,13 @@ export function PRStats({ pullRequest }: PRStatsProps) {
       </Card>
 
       <Card>
-        <CardHeader className="border-b pb-3">
+        <CardHeader className="border-b">
           <CardTitle className="flex items-center gap-2 text-sm">
             <MessageSquare className="size-4" />
             Comments
           </CardTitle>
         </CardHeader>
-        <CardContent className="pt-3">
+        <CardContent>
           <div className="flex items-center justify-between">
             <span className="text-muted-foreground text-sm">
               Total comments
@@ -142,25 +142,25 @@ export function PRStats({ pullRequest }: PRStatsProps) {
       </Card>
 
       <Card>
-        <CardHeader className="border-b pb-3">
+        <CardHeader className="border-b">
           <CardTitle className="flex items-center gap-2 text-sm">
             <Users className="size-4" />
             Assignees
           </CardTitle>
         </CardHeader>
-        <CardContent className="pt-3">
+        <CardContent>
           <UserAvatarList users={assignees} />
         </CardContent>
       </Card>
 
       <Card>
-        <CardHeader className="border-b pb-3">
+        <CardHeader className="border-b">
           <CardTitle className="flex items-center gap-2 text-sm">
             <Users className="size-4" />
             Reviewers
           </CardTitle>
         </CardHeader>
-        <CardContent className="pt-3">
+        <CardContent>
           <UserAvatarList users={pullRequest.requested_reviewers} />
         </CardContent>
       </Card>
