@@ -1,11 +1,41 @@
+import type { Label } from './label';
+import type { PRBranchInfo } from './pull-request-branch-info';
 import type { User } from './user';
+
+export type PullRequestState = 'open' | 'closed' | (string & {});
 
 export type PullRequest = {
   id: number;
+  number: number;
+  title: string;
+  body: string;
+  state: PullRequestState;
+  draft: boolean;
+  merged: boolean;
+  mergeable: boolean;
+  additions: number;
+  deletions: number;
+  changed_files: number;
+  comments: number;
+  review_comments: number;
+  user: User;
   assignee: User | null;
   assignees: Array<User> | null;
-  number: number;
   requested_reviewers: Array<User> | null;
-  state: 'closed' | (string & {});
-  title: string;
+  labels: Array<Label> | null;
+  base: PRBranchInfo;
+  head: PRBranchInfo;
+  merge_base: string;
+  merge_commit_sha: string | null;
+  merged_by: User | null;
+  merged_at: string | null;
+  closed_at: string | null;
+  created_at: string;
+  updated_at: string;
+  html_url: string;
+  diff_url: string;
+  patch_url: string;
+  url: string;
+  is_locked: boolean;
+  allow_maintainer_edit: boolean;
 };

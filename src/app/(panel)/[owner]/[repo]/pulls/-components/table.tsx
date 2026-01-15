@@ -1,10 +1,12 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { GitPullRequest } from 'lucide-react';
+import { ChevronsLeft, GitPullRequest, Play } from 'lucide-react';
+import Link from 'next/link';
 
 import { Avatar, AvatarFallback, AvatarImage } from '~/components/ui/avatar';
 import { Badge } from '~/components/ui/badge';
+import { Button } from '~/components/ui/button';
 import {
   Empty,
   EmptyDescription,
@@ -163,7 +165,22 @@ export function PullRequestTable({ owner, repo }: PullRequestTableProps) {
                 )}
               >
                 <TableCell className="font-mono">{pull.number}</TableCell>
-                <TableCell className="font-medium">{pull.title}</TableCell>
+                <TableCell className="font-medium">
+                  {pull.title}
+                  <br />
+                  <span className="inline-flex items-center gap-2">
+                    <span className="inline-flex items-center gap-1">
+                      <span className="text-xs italic">
+                        Created at {new Date(pull.created_at).toLocaleString()}
+                      </span>
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Badge variant="secondary">{pull.base.label}</Badge>{' '}
+                      <ChevronsLeft className="inline size-4" />
+                      <Badge variant="secondary">{pull.head.label}</Badge>
+                    </span>
+                  </span>
+                </TableCell>
                 <TableCell>
                   <Badge
                     variant={pull.state === 'closed' ? 'secondary' : 'default'}
@@ -178,6 +195,13 @@ export function PullRequestTable({ owner, repo }: PullRequestTableProps) {
                 </TableCell>
                 <TableCell>
                   <UserAvatarStack users={pull.requested_reviewers} />
+                </TableCell>
+                <TableCell>
+                  <Button asChild size="icon-lg" variant="outline">
+                    <Link href={`/${owner}/${repo}/pulls/${pull.number}`}>
+                      <Play />
+                    </Link>
+                  </Button>
                 </TableCell>
               </TableRow>
             ))}

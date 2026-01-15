@@ -85,7 +85,9 @@ export default function Page() {
                   href={`/${repository.owner.username}/${repository.name}/pulls`}
                 >
                   <GitPullRequest className="size-4" />
-                  <Badge variant="secondary">{repository.open_pr_counter}</Badge>
+                  <Badge variant="secondary">
+                    {repository.open_pr_counter}
+                  </Badge>
                   Pull Requests
                 </Link>
               </Button>
