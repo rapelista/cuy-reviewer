@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
         source: '/api/gitea/:path*',
         destination: 'https://git.gamatecha.com/api/v1/:path*',
       },
+      {
+        source: '/api/gitea/attachments/:path*',
+        destination: 'https://git.gamatecha.com/:path*',
+      },
     ];
   },
 };

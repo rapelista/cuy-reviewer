@@ -1,6 +1,19 @@
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+
 import { Badge } from '~/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '~/components/ui/card';
 import type { PullRequest } from '~/types/gitea/pull-request';
+
+// function resolveGiteaUrl(url: string | undefined): string | undefined {
+//   if (!url) return url;
+
+//   if (url.startsWith('/attachments') || url.startsWith('/avatars')) {
+//     return `/api/gitea${url}`;
+//   }
+
+//   return url;
+// }
 
 interface PRBodyProps {
   pullRequest: PullRequest;
@@ -14,7 +27,90 @@ export function PRBody({ pullRequest }: PRBodyProps) {
       </CardHeader>
       <CardContent className="pt-4">
         {pullRequest.body ? (
-          <p className="whitespace-pre-wrap text-sm">{pullRequest.body}</p>
+          <div className="prose prose-sm dark:prose-invert max-w-none">
+            <Markdown
+              components={{
+                // a: ({ children, href }) => (
+                //   <a
+                //     className="text-primary hover:underline"
+                //     href={resolveGiteaUrl(href)}
+                //     rel="noopener noreferrer"
+                //     target="_blank"
+                //   >
+                //     {children}
+                //   </a>
+                // ),
+                code: ({ children, className }) => {
+                  const isInline = !className;
+
+                  return isInline ? (
+                    <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-sm">
+                      {children}
+                    </code>
+                  ) : (
+                    <code className={className}>{children}</code>
+                  );
+                },
+                pre: ({ children }) => (
+                  <pre className="bg-muted overflow-x-auto rounded-lg p-4">
+                    {children}
+                  </pre>
+                ),
+                ul: ({ children }) => (
+                  <ul className="list-disc space-y-1 pl-6">{children}</ul>
+                ),
+                ol: ({ children }) => (
+                  <ol className="list-decimal space-y-1 pl-6">{children}</ol>
+                ),
+                li: ({ children }) => <li className="text-sm">{children}</li>,
+                h1: ({ children }) => (
+                  <h1 className="mb-4 mt-6 text-2xl font-bold">{children}</h1>
+                ),
+                h2: ({ children }) => (
+                  <h2 className="mb-3 mt-5 text-xl font-bold">{children}</h2>
+                ),
+                h3: ({ children }) => (
+                  <h3 className="mb-2 mt-4 text-lg font-semibold">
+                    {children}
+                  </h3>
+                ),
+                p: ({ children }) => <p className="mb-3 text-sm">{children}</p>,
+                blockquote: ({ children }) => (
+                  <blockquote className="border-muted-foreground/30 border-l-4 pl-4 italic">
+                    {children}
+                  </blockquote>
+                ),
+                table: ({ children }) => (
+                  <div className="my-4 overflow-x-auto">
+                    <table className="min-w-full border-collapse border">
+                      {children}
+                    </table>
+                  </div>
+                ),
+                th: ({ children }) => (
+                  <th className="bg-muted border px-3 py-2 text-left text-sm font-semibold">
+                    {children}
+                  </th>
+                ),
+                td: ({ children }) => (
+                  <td className="border px-3 py-2 text-sm">{children}</td>
+                ),
+                hr: () => <hr className="border-border my-4" />,
+                // img: ({ src, alt }) => (
+                //   <Image
+                //     alt={alt || 'Alt'}
+                //     className="my-4 max-w-full rounded-lg"
+                //     height={100}
+                //     src={resolveGiteaUrl(src?.toString()) || '#'}
+                //     width={100}
+                //   />
+                // ),
+              }}
+              remarkPlugins={[remarkGfm]}
+            >
+              {pullRequest.body}
+            </Markdown>
+          </div>
         ) : (
           <p className="text-muted-foreground text-sm italic">
             No description provided.
