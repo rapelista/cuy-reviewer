@@ -38,19 +38,24 @@ Multi-layer architecture:
   - `queryKey[0][2]` = Optional query parameters
 - **Extensible**: Add instances by extending `AppQueryInstance` type in
   `src/lib/query/type.ts`
+- **Query Factories**: Use `src/lib/queries/gitea.ts` pattern for typed query
+  options (e.g., `giteaQueries.repos.search()`, `giteaQueries.repos.pulls()`)
 
 ### Directory Structure
 
 - `src/app/(auth)/` - Public auth routes (sign-in, OAuth callback)
 - `src/app/(panel)/` - Protected routes requiring authentication
 - `src/lib/` - Core utilities (auth, axios, query, utils)
+- `src/lib/queries/` - Query option factories for TanStack Query
 - `src/types/` - Shared TypeScript types
+- `src/types/gitea/` - Gitea API response types
 - `src/configs/` - Configuration files
+- `src/components/ui/` - Reusable UI components (shadcn/ui pattern with CVA)
 
 ### Key Patterns
 
-1. **Authentication Flow**: Gitea OAuth → Code exchange → Cookie storage →
-   Token auto-injection on requests
+1. **Authentication Flow**: Gitea OAuth → Code exchange → Cookie storage → Token
+   auto-injection on requests
 2. **Route Protection**: Panel layout checks auth cookie, redirects to
    `/sign-in` if missing
 3. **Server/Client Split**: Panel layout is server component (auth check),
@@ -62,6 +67,23 @@ Multi-layer architecture:
 
 - Use `-components/` subdirectories for route-specific components
 - Route groups with parentheses: `(auth)`, `(panel)`
+
+### Import Conventions
+
+- **Path Alias**: Use `~/` for imports from `src/` (e.g.,
+  `import { authConfig } from '~/configs/auth'`)
+- **Type Imports**: Use separate type imports - enforced by ESLint
+  (`import type { Foo } from '...'`)
+- **Import Order** (enforced): type → builtin → object → external → internal
+  (`~/`) → parent → sibling → index
+- **JSX Props**: Sort alphabetically, callbacks last, shorthand first
+
+### Gitea API
+
+- **Swagger Definition**: `gitea.swagger.v1.json` (v1.25.1) - Full API spec
+- **Types Location**: `src/types/gitea/` - Define types matching Gitea API
+  responses (Repository, PullRequest, etc.)
+- **Endpoints Used**: `/repos/search`, `/repos/{owner}/{repo}/pulls`
 
 ### Environment Variables
 
