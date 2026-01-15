@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 
 export default function Page() {
   useQuery({
-    queryKey: [['gitea', 'repos/search']],
+    queryKey: [['gitea', 'repos/search', { q: 'portal-humas' }]],
   });
 
   return null;
